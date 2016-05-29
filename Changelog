@@ -1,0 +1,127 @@
+==ext4dev_snapshots-1.0.13 (May 2011)==
+* First ext4 snapshots release
+* Builds a stand-alone ext4dev module with snapshots support
+* Installer supports kernel version 2.6.38
+* Tested on Ubuntu 11.4 and Fedora 15
+
+==next3-1.0.13 (Feb 2011)==
+* Upgrade next3 utils to e2fsprogs-1.41.14.
+* Installer supports kernel versions 2.6.31-2.6.35.
+* Tested on Ubuntu 9.10-10.10 and Fedora 13-14.
+* Tested on multi-core machine (by Sergey Ivanov).
+* Tested on big endian platform (mips64).
+* Fix hang on snapshot take (reported by Sergey Ivanov).
+* Fix hang during file remove (reported by Sergey Ivanov).
+* Fix oops during journal commit (reported by Sergey Ivanov).
+* Fix hang after large snapshot deletes (reported by Sergey Ivanov).
+* Fix sparse kernel checker warnings.
+* Fix exclude inode extending on online resize.
+* Fix snapshot blocks reservation.
+* Fix loop device access beyond end of file.
+* Fix quota file update.
+* Ignore quota limits on active snapshot updates.
+* Fix data write paths from mmap and direct I/O.
+* Fix snapshot read error 'deleted inode referenced'.
+* Fix crash on mount after journal has recorded an error.
+* Enable direct I/O.
+* Disable mount with data!=ordered.
+* Disable mount without exclude_inode,has_snapshot features.
+
+==next3-1.0.12 (Aug 2010)==
+* Installer supports kernel versions 2.6.27-2.6.33.
+* Tested on Ubuntu desktop releases 9.10 and 10.4.
+* Build next3 as a stand-alone kernel module.
+* Support 16TB volume snapshots.
+* Snapshot image starts at offset 0 of snapshot file.
+* Snapshot image is ext3 (has_journal).
+* Fix segmentation fault at the end of mkfs.ext3.
+* Add next3 features when executing mkfs.next3.
+* Fix compilation warnings on 64bit kernel build.
+* e2fsck -x deletes all snapshots.
+* Fix exclude bitmap errors after online resize.
+* Alternative snapshot flags with lssnap/chsnap.
+
+==next3-1.0.11 (Jun 2010)==
+* Finalized on-disk format.
+* Migrate old format to new format on e2fsck, tune2fs and resize2fs.
+* Migrate old format to new format on mount time.
+* Check snapshot list on fsck.
+* Fix snapshot merge bug.
+
+==next3-1.0.10 (May 2010)==
+* Fix snapshot shrink bug (please run e2fsck -f to test for corrupted snapshot files).
+* Replace mke2fs/tune2fs option -O big_journal with -J big.
+* Record errors messages in journal super block.
+* Clear excluded blocks from COW bitmap.
+* Support disk quotas (not journaled).
+* Remove NEXT3FS_SNAPSHOT Kconfig option.
+
+==next3-1.0.9 (Apr 2010)==
+* First public release.
+* Next3 wiki.
+* Free snapshot blocks when discarding snapshots (tune2fs -O ^has_snapshot).
+* Cleanup after reboot in the middle of snapshot take.
+* Disable unsupported features: disk quota, data journaling, block size != 4K.
+* Handle partial page write and partial page truncate correctly.
+* Fsck of exclude bitmap.
+
+==next3-1.0.8 (Feb 2010)==
+Bug fixes:
+* Incorrect cached data in new snapshot (fix COW-read race).
+* Unused blocks moved to snapshot (fix test COW bitmap blocks count).
+* Used blocks freed from snapshot (fix shrink blocks count).
+Performance:
+* Fast read of data in new snapshot (copy from cache on COW-read race).
+Stability:
+* Atomic move-on-write.
+* Code review by [http://www.cs.sunysb.edu/~ezk Erez Zadok]
+Sanity tests:
+* Clean fsck of snapshot image.
+* Trigger f/s error on exclude bitmap in-consistencies.
+* Trigger f/s error if snapshot load fails.
+* Warn on read through of non-allocated block.
+Compatibility:
+* requires e2fsprogs v1.41.9-next3-1.0.8.
+
+==next3-1.0.7 (Jan 2010)==
+* Clear snapshot blocks from COW bitmap with the use of exclude bitmap.
+
+==next3-1.0.6 (Dec 2009)==
+* Collect COW statistics (cached/clear/mapped/moved/copied).
+* Unit testing of race conditions.
+
+==next3-1.0.5 (Nov 2009)==
+* Cache test_and_cow result in journal_head.
+* Count COW credits in transaction handle.
+* Trace journal transactions remaining credits and statistics.
+* Implement next3_journal_release().
+* Clean old snapshot file blocks from COW bitmap.
+
+==next3-1.0.4 (Oct 2009)==
+* Implement snapshot merge.
+* Snapshot shrink/merge after file system resize.
+* Disallow snapshot take on a non empty file.
+
+==next3-1.0.3 (Sep 2009)==
+* Rebase to kernel 2.6.31.
+* Support for online resize.
+* Reserve disk space for snapshot use on snapshot take.
+* Copy super block to snapshot header on snapshot take.
+* Store snapshot ID in inode generation.
+
+==next3-1.0.2 (Mar 2009)==
+* Added "snapshot version" command.
+* "snapshot start/stop" command calls next3 mount/umount.
+* "snapshot clean/mkfs" creates a journal of size 2G (smaller file systems are not supported).
+* Fix journal credits in "snapshot create".
+
+==next3-1.0.1 (Feb 2009)==
+* After formatting an hard disk and before "snapshot config", reboot is required.
+* After "snapshot config", reboot is required.
+* Use the command "snapshot take" without the <snapshot-name> argument to create a snapshot named "@GMT-<date>-<time>".
+
+==next3-1.0.0 (Jan 2009)==
+* First beta release.
+* Patch to kernel 2.6.28.
+* Patch to e2fsprogs v1.41.1.
+* 'snapshot' script.

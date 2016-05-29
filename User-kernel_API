@@ -1,0 +1,72 @@
+This page was created to help simplifying the user-kernel API for Next3 snapshots, according to suggestions of Ted T'so.
+
+For internal kernel API, see [[Code documentation#Snapshot kernel API]].
+
+== Taking a snapshot ==
+Script command: "next3 take <name>"
+
+Current API:
+<pre>
+# chattr +x <mntdir>/.snapshots
+# touch <mntdir>/.snapshots/<snapfile>
+# chattr -X +S <mntdir>/.snapshots/<snapfile>
+</pre>
+
+Simplified API:
+<pre>
+# touch <mntdir>/.snapshots/<snapfile>
+</pre>
+
+'''<font color=red>TODO: Create .snapshots directory on mkfs.next3.</font>'''
+
+'''<font color=red>TODO: Invoke snapshot take from create command.</font>'''
+
+== Mounting a snapshot ==
+Script command: "next3 mount <name>"
+
+Current API:
+<pre>
+# chattr -X +n <mntdir>/.snapshots/<snapfile>
+# mount -r -t ext2 -o loop <mntdir>/.snapshots/<snapfile> <snapmnt>
+</pre>
+
+Simplified API:
+<pre>
+# mount -r -o loop,noload <mntdir>/.snapshots/<snapfile> <snapmnt>
+</pre>
+
+'''<font color=red>TODO: Auto-enable snapshot on snapshot file open.</font>'''
+
+== Deleting a snapshot ==
+Script command: "next3 remove <name>"
+
+Current API:
+<pre>
+# umount -d <snapmnt>
+# chattr -X -n <mntdir>/.snapshots>/<snapfile>
+# chattr -X -S <mntdir>/.snapshots/<snapfile>
+# rm <mntdir>/.snapshots/<snapfile> (may fail if snapshot file is in use)
+</pre>
+
+Simplified API:
+<pre>
+# umount <snapmnt>
+# rm <mntdir>/.snapshots/<snapfile> (queue snapshot for deletion and return EBUSY if snapshot file is in use)
+</pre>
+
+'''<font color=red>TODO: Auto-disable snapshot on last snapshot file close.</font>'''
+
+'''<font color=red>TODO: Invoke snapshot delete from unlink command.</font>'''
+
+== Listing snapshots ==
+Script command: "next3 stat"
+
+Current API:
+<pre>
+# lsattr -X <mntdir>/.snapshots
+</pre>
+
+New API:
+<pre>
+# lssnap <mntdir>/.snapshots
+</pre>
