@@ -32,7 +32,7 @@ Developed by [http://www.ctera.com/ CTERA Networks], NEXT3 is licensed under the
 * [[Ext4 snapshots TODO]]
 
 == Source Code ==
-The latest Next3 code as well as in development Ext4 snapshots code is available on [https://github.com/amir73il/ext4-snapshots github].
+The latest Next3 code as well as in development Ext4 snapshots code is available on [https://github.com/amir73il/linux github].
 
 Please contact the project administrator if you would like to contribute to Next3 or Ext4 snapshots development.
 
